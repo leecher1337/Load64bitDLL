@@ -99,8 +99,8 @@ static UINT64 get_module_base(LPCWSTR name)
     while (1)
     {
         ret = NtWow64ReadVirtualMemory64(handle, link, &entry, sizeof(entry), NULL);
-        wchar_t buf1[65536];
-        wchar_t buf2[65536];
+        wchar_t buf1[MAX_PATH + 1];
+        wchar_t buf2[MAX_PATH + 1];
         ret = NtWow64ReadVirtualMemory64(handle, (UINT64)entry.FullDllName.Buffer, buf1, entry.FullDllName.Length * sizeof(buf1[0]), NULL);
         ret = NtWow64ReadVirtualMemory64(handle, (UINT64)entry.BaseDllName.Buffer, buf2, entry.BaseDllName.Length * sizeof(buf2[0]), NULL);
         if (!lstrcmpW(buf2, name))
